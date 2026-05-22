@@ -1,238 +1,238 @@
-# 📝 ToDo API - Lista de Afazeres
+# 📝 ToDo API - Task List
 
-Uma aplicação completa de lista de tarefas com backend em Go (GORM + Fiber) e frontend em React.
+A complete task list application with backend in Go (GORM + Fiber) and frontend in React.
 
-## 🚀 Tecnologias Utilizadas
+## 🚀 Technologies Used
 
 ### Backend
-- **Go** - Linguagem principal
-- **Gofiber/Fiber** - Framework web
-- **GORM** - ORM para banco de dados
-- **PostgreSQL** - Banco de dados relacional
+- **Go** - Main language
+- **Gofiber/Fiber** - Web framework
+- **GORM** - Database ORM
+- **PostgreSQL** - Relational database
 
 ### Frontend
-- **React** - Biblioteca para interface
-- **Axios** - Cliente HTTP
-- **CSS** - Estilização
+- **React** - UI library
+- **Axios** - HTTP client
+- **CSS** - Styling
 
-## 📋 Pré-requisitos
+## 📋 Prerequisites
 
-Antes de começar, você precisa ter instalado:
+Before starting, you need to have installed:
 
-- [Go](https://go.dev/dl/) (versão 1.21 ou superior)
-- [PostgreSQL](https://www.postgresql.org/download/) (versão 15 ou superior)
-- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- [Go](https://go.dev/dl/) (version 1.21 or higher)
+- [PostgreSQL](https://www.postgresql.org/download/) (version 15 or higher)
+- [Node.js](https://nodejs.org/) (version 18 or higher)
 - [Git](https://git-scm.com/)
 
-## 🔧 Configuração do Banco de Dados
+## 🔧 Database Setup
 
-1. Abra o pgAdmin ou terminal do PostgreSQL
-2. Crie o banco de dados:
+1. Open pgAdmin or PostgreSQL terminal
+2. Create the database:
 
 ```sql
 CREATE DATABASE toDoApiDB;
 
-    As configurações de conexão padrão são:
+    Default connection settings:
 
         Host: localhost
 
-        Porta: 5432
+        Port: 5432
 
-        Usuário: postgres
+        User: postgres
 
-        Senha: admin
+        Password: admin
 
-        Banco: toDoApiDB
+        Database: toDoApiDB
 
-    ⚠️ Importante: Se suas configurações forem diferentes, ajuste a string de conexão no arquivo database/database.go
+    ⚠️ Important: If your settings are different, adjust the connection string in the database/database.go file
 
-🚀 Como Executar o Projeto
-Passo 1: Clone o repositório
+🚀 How to Run the Project
+Step 1: Clone the repository
 bash
 
-git clone https://github.com/seu-usuario/todo-api.git
+git clone https://github.com/your-username/todo-api.git
 cd todo-api
 
-Passo 2: Execute o Backend (Go)
+Step 2: Run the Backend (Go)
 
-Abra o primeiro terminal (Terminal 1):
+Open the first terminal (Terminal 1):
 bash
 
-# Entre na pasta do projeto
+# Enter the project folder
 cd todo-api
 
-# Instale as dependências (apenas na primeira vez)
+# Install dependencies (first time only)
 go mod tidy
 
-# Execute o servidor
+# Run the server
 go run main.go
 
-O que esperar:
+What to expect:
 
-    O backend iniciará em http://localhost:3000
+    The backend will start at http://localhost:3000
 
-    Você verá a mensagem: Conectado ao banco de dados com sucesso!
+    You will see the message: Connected to database successfully!
 
-    O terminal ficará rodando o servidor
+    The terminal will keep running the server
 
-    ⚠️ Importante: Mantenha este terminal aberto e rodando!
+    ⚠️ Important: Keep this terminal open and running!
 
-Passo 3: Execute o Frontend (React)
+Step 3: Run the Frontend (React)
 
-Abra um segundo terminal (Terminal 2):
+Open a second terminal (Terminal 2):
 bash
 
-# Entre na pasta do frontend
+# Enter the frontend folder
 cd todo-api/frontend
 
-# Instale as dependências (apenas na primeira vez)
+# Install dependencies (first time only)
 npm install
 
-# Execute o React
+# Run React
 npm start
 
-O que esperar:
+What to expect:
 
-    O frontend iniciará em http://localhost:3001
+    The frontend will start at http://localhost:3001
 
-    O navegador abrirá automaticamente com a interface da aplicação
+    The browser will automatically open with the application interface
 
-    ⚠️ Importante: Mantenha este terminal aberto e rodando também!
+    ⚠️ Important: Keep this terminal open and running as well!
 
-Passo 4: Use a aplicação
+Step 4: Use the application
 
-Com os dois terminais rodando simultaneamente:
+With both terminals running simultaneously:
 
     Backend: http://localhost:3000 (API)
 
     Frontend: http://localhost:3001 (interface)
 
-Agora você pode adicionar, concluir e deletar tarefas diretamente pela interface web.
-📌 Endpoints da API
-Método	Endpoint	Descrição
-GET	/api/tarefas	Lista todas as tarefas
-GET	/api/tarefas/:id	Busca uma tarefa específica
-POST	/api/tarefas	Cria uma nova tarefa
-PUT	/api/tarefas/:id/concluir	Marca uma tarefa como concluída
-DELETE	/api/tarefas/:id	Remove uma tarefa
-Exemplo de requisição para criar uma tarefa:
+Now you can add, complete, and delete tasks directly through the web interface.
+📌 API Endpoints
+Method	Endpoint	Description
+GET	/api/tarefas	List all tasks
+GET	/api/tarefas/:id	Get a specific task
+POST	/api/tarefas	Create a new task
+PUT	/api/tarefas/:id/concluir	Mark a task as completed
+DELETE	/api/tarefas/:id	Delete a task
+Example request to create a task:
 bash
 
 curl -X POST http://localhost:3000/api/tarefas \
   -H "Content-Type: application/json" \
-  -d '{"titulo":"Estudar Go"}'
+  -d '{"titulo":"Study Go"}'
 
-🎨 Funcionalidades
+🎨 Features
 Backend
 
-    ✅ CRUD completo de tarefas
+    ✅ Complete CRUD operations
 
-    ✅ Persistência em PostgreSQL
+    ✅ PostgreSQL persistence
 
-    ✅ Validação básica de dados
+    ✅ Basic data validation
 
-    ✅ Tratamento de erros
+    ✅ Error handling
 
 Frontend
 
-    ✅ Listar todas as tarefas
+    ✅ List all tasks
 
-    ✅ Adicionar nova tarefa
+    ✅ Add new task
 
-    ✅ Marcar tarefa como concluída
+    ✅ Mark task as completed
 
-    ✅ Deletar tarefa
+    ✅ Delete task
 
-    ✅ Interface responsiva
+    ✅ Responsive interface
 
-    ✅ Feedback visual de ações
+    ✅ Visual feedback on actions
 
-📁 Estrutura do Projeto
+📁 Project Structure
 text
 
 todo-api/
 ├── database/
-│   └── database.go          # Configuração do banco de dados
+│   └── database.go          # Database configuration
 ├── handlers/
-│   └── tarefa.go            # Controladores da API
+│   └── tarefa.go            # API controllers
 ├── models/
-│   └── tarefa.go            # Modelo de dados
+│   └── tarefa.go            # Data model
 ├── frontend/
 │   ├── src/
-│   │   ├── App.js           # Componente principal React
-│   │   └── App.css          # Estilos da aplicação
-│   └── package.json         # Dependências do frontend
-├── main.go                   # Ponto de entrada da API
-├── go.mod                    # Dependências Go
-└── README.md                 # Este arquivo
+│   │   ├── App.js           # Main React component
+│   │   └── App.css          # Application styles
+│   └── package.json         # Frontend dependencies
+├── main.go                   # API entry point
+├── go.mod                    # Go dependencies
+└── README.md                 # This file
 
-🧪 Testando a API
+🧪 Testing the API
 PowerShell (Windows):
 powershell
 
-# Listar tarefas
+# List tasks
 Invoke-RestMethod -Uri "http://localhost:3000/api/tarefas"
 
-# Criar tarefa
-$body = @{titulo="Minha tarefa"} | ConvertTo-Json
+# Create task
+$body = @{titulo="My task"} | ConvertTo-Json
 Invoke-RestMethod -Uri "http://localhost:3000/api/tarefas" -Method POST -Body $body -ContentType "application/json"
 
 Linux/Mac:
 bash
 
-# Listar tarefas
+# List tasks
 curl http://localhost:3000/api/tarefas
 
-# Criar tarefa
+# Create task
 curl -X POST http://localhost:3000/api/tarefas \
   -H "Content-Type: application/json" \
-  -d '{"titulo":"Minha tarefa"}'
+  -d '{"titulo":"My task"}'
 
-🔄 Possíveis Problemas e Soluções
-1. Erro de conexão com o banco de dados
+🔄 Possible Issues and Solutions
+1. Database connection error
 
-Solução: Verifique se o PostgreSQL está rodando e se as credenciais estão corretas no database/database.go
-2. Porta 3000 já está em uso
+Solution: Check if PostgreSQL is running and if credentials are correct in database/database.go
+2. Port 3000 already in use
 
-Solução: Altere a porta no main.go:
+Solution: Change the port in main.go:
 go
 
-log.Fatal(app.Listen(":3001"))  // Mude para outra porta
+log.Fatal(app.Listen(":3001"))  // Change to another port
 
-3. CORS error no frontend
+3. CORS error on frontend
 
-Solução: Certifique-se de que o middleware CORS está configurado no backend (já incluído no código)
-4. React não conecta com o backend
+Solution: Make sure the CORS middleware is configured in the backend (already included in the code)
+4. React doesnt connect to backend
 
-Solução: Verifique se o backend está rodando em http://localhost:3000 e se o CORS está configurado
+Solution: Check if the backend is running at http://localhost:3000 and if CORS is configured
 5. "go: command not found"
 
-Solução: O Go não está instalado ou não está no PATH. Instale o Go e reinicie o terminal.
+Solution: Go is not installed or not in PATH. Install Go and restart the terminal.
 6. "npm: command not found"
 
-Solução: O Node.js não está instalado. Instale o Node.js e reinicie o terminal.
-📝 Comandos Úteis
+Solution: Node.js is not installed. Install Node.js and restart the terminal.
+📝 Useful Commands
 Backend
 bash
 
-# Rodar o servidor
+# Run the server
 go run main.go
 
-# Build do binário
+# Build the binary
 go build -o todo-api
 
-# Rodar o binário
+# Run the binary
 ./todo-api  # Linux/Mac
 todo-api.exe  # Windows
 
 Frontend
 bash
 
-# Instalar dependências
+# Install dependencies
 npm install
 
-# Rodar em desenvolvimento
+# Run in development mode
 npm start
 
-# Build para produção
+# Build for production
 npm run build
